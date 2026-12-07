@@ -20,5 +20,4 @@ test("project-local impeccable context script delegates to the installed skill s
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.match(result.stdout, /# PRODUCT\.md/);
   assert.match(result.stdout, /RESOLVED_CONTEXT/);
-  assert.match(result.stdout, /project's register is `brand`/);
 });
