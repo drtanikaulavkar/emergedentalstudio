@@ -39,7 +39,8 @@ assert.doesNotMatch(page, /Testimonials/, "reviews section should not show repet
 assert.match(page, /className="hours-day"/, "contact hours should put days on their own line");
 assert.match(page, /className="hours-time"/, "contact hours should put timings on their own line");
 assert.match(page, /\/images\/home-faq\.jpg/, "FAQ section should use the provided folder image");
-assert.match(page, /elfsight-app-ff647765-4f7b-4dc5-bd88-b5235109b9ca/, "homepage should use the old Google reviews widget");
+assert.match(page, /<PatientReviews settings=\{settings\} \/>/, "homepage should render first-party patient reviews");
+assert.doesNotMatch(page, /elfsight/, "homepage should not load the Elfsight reviews widget");
 assert.match(page, /Frequently asked questions/, "homepage should include FAQ section from the FAQ document");
 assert.match(page, /google\.com\/maps\/embed/, "homepage contact section should include embedded Google Maps");
 assert.match(page, /href=\{`tel:\$\{settings\.phone/, "homepage contact phone should be clickable");
@@ -50,7 +51,6 @@ assert.match(page, /\/images\/home-carousel-3\.jpg/, "carousel should use the pr
 assert.match(css, /:focus-visible/, "global styles should include visible keyboard focus states");
 assert.match(css, /prefers-reduced-motion:\s*reduce/, "global styles should respect reduced-motion preferences");
 assert.match(css, /img\s*{[\s\S]*height:\s*auto;/, "global image styles should preserve aspect ratio");
-assert.match(css, /\.reviews-widget \.es-widget-title-container[\s\S]*display:\s*none !important/, "Elfsight's injected Testimonials title should be hidden");
 assert.match(css, /\.section-header h2[\s\S]*white-space:\s*nowrap/, "section headings should stay on one line on wider viewports");
 assert.match(css, /\.hero \.section-kicker[\s\S]*font-size:\s*clamp\(0\.82rem/, "hero top heading should be smaller");
 assert.match(css, /\.hero-carousel[\s\S]*width:\s*100%/, "carousel should fill the available hero width");

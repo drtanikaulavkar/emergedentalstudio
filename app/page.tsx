@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import {ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Clock3, MapPin, MessageCircle, Phone} from "lucide-react";
 import type {Metadata} from "next";
 import {FaqAccordion} from "@/components/FaqAccordion";
 import {HeroCaptionReveal} from "@/components/HeroCaptionReveal";
 import {HeroCarousel} from "@/components/HeroCarousel";
+import {PatientReviews} from "@/components/PatientReviews";
 import {SectionHeader} from "@/components/SectionHeader";
 import {ServicesCarousel} from "@/components/ServicesCarousel";
 import {WhyChooseIcon, type WhyChooseIconName} from "@/components/WhyChooseIcon";
@@ -211,15 +211,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section reviews-section homepage-deferred-section">
-        <div className="container">
-          <SectionHeader title="Patient Reviews" />
-          <Script src="https://apps.elfsight.com/p/platform.js" strategy="lazyOnload" />
-          <div className="reviews-widget">
-            <div className="elfsight-app-ff647765-4f7b-4dc5-bd88-b5235109b9ca" />
-          </div>
-        </div>
-      </section>
+      <PatientReviews settings={settings} />
 
       <section className="section gallery-section homepage-deferred-section">
         <div className="container gallery-content">

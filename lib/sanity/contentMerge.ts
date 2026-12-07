@@ -48,7 +48,12 @@ export function mergeSiteSettings(fallback: SiteSettings, data: CmsSiteSettings)
     hours: data.hours?.length ? data.hours : fallback.hours,
     closedDays: data.closedDays?.length ? data.closedDays : fallback.closedDays,
     serviceAreas: data.serviceAreas?.length ? data.serviceAreas : fallback.serviceAreas,
-    testimonials: data.testimonials?.length ? data.testimonials : fallback.testimonials
+    testimonials: data.testimonials?.length ? data.testimonials : fallback.testimonials,
+    googleReviews: {
+      ...fallback.googleReviews,
+      ...data.googleReviews,
+      url: firstNonBlank(data.googleReviews?.url, fallback.googleReviews.url) ?? fallback.googleReviews.url
+    }
   };
 }
 

@@ -28,6 +28,12 @@ export type SiteSettings = {
     rating: number;
     quote: string;
   }>;
+  googleReviews: {
+    url: string;
+    writeReviewUrl?: string;
+    rating?: number;
+    reviewCount?: number;
+  };
 };
 
 export type Service = {
@@ -119,23 +125,11 @@ export const siteSettings: SiteSettings = {
   ],
   closedDays: [],
   serviceAreas: ["Indiranagar", "Koramangala", "Domlur", "Ulsoor", "Cambridge layout"],
-  testimonials: [
-    {
-      name: "Ananya R.",
-      rating: 5,
-      quote: "The team at Emerge Dental Studio was professional, reassuring, and made the treatment feel painless."
-    },
-    {
-      name: "Vikram S.",
-      rating: 5,
-      quote: "A reliable dental clinic with a calm environment and clear treatment guidance."
-    },
-    {
-      name: "Clinic Patient",
-      rating: 5,
-      quote: "Friendly care, transparent advice, and a comfortable appointment from start to finish."
-    }
-  ]
+  // Hand-picked Google reviews are managed in Sanity; no placeholder quotes are shown before they are added.
+  testimonials: [],
+  googleReviews: {
+    url: "https://www.google.com/maps?cid=11887728830778087016"
+  }
 };
 
 export const doctor = {

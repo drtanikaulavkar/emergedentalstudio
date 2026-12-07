@@ -29,7 +29,8 @@ const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
   hours,
   closedDays,
   serviceAreas,
-  testimonials
+  testimonials,
+  googleReviews
 }`;
 
 const servicesQuery = groq`*[_type == "service"] | order(orderRank asc, title asc){

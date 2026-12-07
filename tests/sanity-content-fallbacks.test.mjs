@@ -27,7 +27,8 @@ const fallbackSettings = {
   hours: [],
   closedDays: [],
   serviceAreas: [],
-  testimonials: []
+  testimonials: [],
+  googleReviews: {url: "https://example.com/reviews"}
 };
 const fallbackService = makeService({
   title: "Local service",
@@ -71,6 +72,21 @@ test("null and blank CMS SEO text preserves site-setting fallbacks", async () =>
 
   assert.equal(settings.title, fallbackSettings.title);
   assert.equal(settings.description, fallbackSettings.description);
+});
+
+test("missing or blank CMS Google review links keep the fallback reviews URL", async () => {
+  client.fetch = async () => ({...fallbackSettings, googleReviews: null});
+  assert.equal((await queries.getSiteSettings()).googleReviews.url, fallbackSettings.googleReviews.url);
+
+  client.fetch = async () => ({
+    ...fallbackSettings,
+    googleReviews: {url: " ", writeReviewUrl: "https://example.com/write", rating: 4.9, reviewCount: 120}
+  });
+  const settings = await queries.getSiteSettings();
+
+  assert.equal(settings.googleReviews.url, fallbackSettings.googleReviews.url);
+  assert.equal(settings.googleReviews.writeReviewUrl, "https://example.com/write");
+  assert.equal(settings.googleReviews.reviewCount, 120);
 });
 
 test("null and blank CMS service copy preserves matching local content", async () => {

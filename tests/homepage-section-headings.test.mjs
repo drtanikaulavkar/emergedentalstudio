@@ -3,6 +3,8 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 
 const homepage = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+const patientReviews = readFileSync(new URL("../components/PatientReviews.tsx", import.meta.url), "utf8");
+const homepageSections = `${homepage}\n${patientReviews}`;
 
 test("homepage major sections use one clear heading instead of duplicate kickers", () => {
   for (const heading of [
@@ -12,7 +14,7 @@ test("homepage major sections use one clear heading instead of duplicate kickers
     "Frequently Asked Questions",
     "Visit Our Clinic",
   ]) {
-    assert.match(homepage, new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(homepageSections, new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
 
   assert.match(homepage, />Meet the doctor</);
