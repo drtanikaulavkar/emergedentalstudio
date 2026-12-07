@@ -141,7 +141,6 @@ export default async function HomePage() {
                 </h1>
                 <p>
                   <span className="hero-subtitle-line">Specialist-led cosmetic & implant dentistry in Indiranagar, Bengaluru.</span>
-                  <span className="hero-subtitle-line">From smile makeovers to routine care, designed around you.</span>
                 </p>
                 <a className="button secondary hero-booking" href={whatsappBookingUrl} target="_blank" rel="noreferrer">
                   <CalendarDays aria-hidden="true" />
