@@ -6,6 +6,7 @@ import {SpeedInsights} from "@vercel/speed-insights/next";
 import "./globals.css";
 import {Footer} from "@/components/Footer";
 import {Header} from "@/components/Header";
+import {AdsClickTracking} from "@/components/AdsClickTracking";
 import {JsonLd} from "@/components/JsonLd";
 import {doctor, formatAddress, socialProfiles} from "@/lib/siteData";
 import {getServices, getSiteSettings} from "@/lib/sanity/queries";
@@ -84,6 +85,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'AW-11461978643');`}
         </Script>
+        <AdsClickTracking />
         <Header settings={settings} services={services} />
         <JsonLd data={jsonLd} />
         {children}

@@ -1739,6 +1739,12 @@ p {
   box-shadow: none;
 }
 
+.booking-form-thanks {
+  color: var(--teal);
+  font-weight: 700;
+  margin: 0;
+}
+
 .service-area-list {
   display: flex;
   flex-wrap: wrap;
